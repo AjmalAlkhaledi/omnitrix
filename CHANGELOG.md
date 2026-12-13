@@ -5,6 +5,12 @@ All notable changes to the application template are documented in this file. The
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-13
+
+- Requires stable `omnitrix/core` `^0.5`. New projects use SQLite and require `ext-pdo_sqlite`.
+  Run `php omnitrix migrate` to create `database/database.sqlite`. Existing applications
+  pinned to `^0.4` do not upgrade automatically.
+
 ## [0.5.0-beta] - 2026-12-13
 
 - New projects use SQLite at `database/database.sqlite` and require `ext-pdo_sqlite` instead of `ext-pdo_mysql`.
