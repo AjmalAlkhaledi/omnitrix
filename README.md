@@ -5,15 +5,14 @@ models and migrations, background jobs and a command line.
 
 ## Requirements
 
-PHP 8.3+, ext-openswoole 26.2+, ext-redis (phpredis) 6.3+ and ext-pdo_mysql, plus MySQL or
-MariaDB and Redis.
+PHP 8.3+, ext-openswoole 26.2+, ext-redis (phpredis) 6.3+ and ext-pdo_sqlite. New projects use SQLite; Redis serves the cache and queues.
 
 ## Getting started
 
 ```sh
 composer create-project omnitrix/omnitrix my-api
 cd my-api
-# set the database and Redis credentials in .env
+# configure Redis in .env if needed; migrate creates database/database.sqlite
 php omnitrix migrate --seed
 php omnitrix serve
 ```

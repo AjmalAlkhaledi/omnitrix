@@ -17,7 +17,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.5'
-          extensions: redis, pdo_mysql, mbstring
+          extensions: redis, pdo_sqlite, pdo_mysql, mbstring
           tools: composer:v2
           coverage: none
 
@@ -37,16 +37,15 @@ jobs:
 
       - run: composer validate --strict
 
-      - name: Use the core development branch (unreleased x.* work)
-        if: startsWith(github.head_ref || github.ref_name, 'x.')
-        env:
-          BRANCH: ${{ github.head_ref || github.ref_name }}
-        run: |
-          # The x.* template targets an unreleased core version; test it against core's branch.
-          composer config repositories.core vcs https://github.com/AjmalAlkhaledi/omnitrix-core
-          composer require --no-update "omnitrix/core:dev-${BRANCH} as 0.2.0"
-
+      # Exercise the same dependency constraint that a new application installs.
+      # Publish the matching core prerelease before running the template release pipeline.
       - run: composer install --no-interaction --no-progress
       - run: cp .env.example .env
+      - name: Migrate the default SQLite database
+        run: |
+          php omnitrix migrate --seed --no-interaction
+          test -s database/database.sqlite
+          php omnitrix migrate:status
+          php omnitrix migrate:rollback --no-interaction
       - name: Tests
         run: vendor/bin/omnitrix-phpunit

@@ -5,6 +5,11 @@ All notable changes to the application template are documented in this file. The
 
 ## [Unreleased]
 
+## [0.5.0-beta] - 2026-12-13
+
+- New projects use SQLite at `database/database.sqlite` and require `ext-pdo_sqlite` instead of `ext-pdo_mysql`.
+- Requires `omnitrix/core` `^0.5@beta`. Existing applications on `^0.4` are not upgraded automatically.
+
 ## [0.4.0] - 2026-11-23
 
 ### Added
